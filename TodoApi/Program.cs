@@ -13,7 +13,8 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("React", policy =>
-        policy.WithOrigins("http://localhost:3000")
+        policy.WithOrigins("http://localhost:3000",
+          "https://todolist-client-bxtq.onrender.com")
               .AllowAnyHeader()
               .AllowAnyMethod());
 });
