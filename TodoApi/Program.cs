@@ -5,9 +5,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<ToDoDbContext>(options =>
     options.UseMySql(
         builder.Configuration["ToDoDB"],
-        ServerVersion.AutoDetect(builder.Configuration["ToDoDB"]!)
+        new MySqlServerVersion(new Version(8, 0, 0))
     ));
-
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddCors(options =>
